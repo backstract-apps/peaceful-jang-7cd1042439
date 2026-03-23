@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: peaceful-jang-7cd1042439-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-dc322e-coll-0e6069034285414fb7f262db9f8b556a/ # e.g. /infallible-naveen-... peaceful-jang-7cd1042439/
+  scaleTargetRef:
+    name: peaceful-jang-7cd1042439-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: peaceful-jang-7cd1042439-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
